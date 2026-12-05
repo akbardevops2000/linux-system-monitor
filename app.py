@@ -27,3 +27,8 @@ if disk_percent > 80 or ram_percent > 80:
     print("STATUS    : [WARNING] Storage ya RAM zyada bhar gayi hai!")
 else:
     print("STATUS    : [OK] System bilkul healthy hai.")
+from datetime import datetime
+now = datetime.now().strftime("%d-%m-%Y %H:%M:%S")
+with open("log.txt", "a") as log:
+    log.write(f"{now} | CPU: {load} | RAM: {ram_percent}%\n")
+print("Log saved in log.txt")
